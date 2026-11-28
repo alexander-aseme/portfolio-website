@@ -35,7 +35,7 @@ const NavBar = () => {
         {/* Right-Aligned GitHub and LinkedIn Buttons */}
         <div className="flex items-center gap-2">
           <a
-            href="https://github.com/AlexTheGreat2004/"
+            href="https://github.com/alexander-aseme/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center w-6 h-6 overflow-hidden rounded"
