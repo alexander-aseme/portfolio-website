@@ -22,14 +22,17 @@ export default function Home() {
           </div>
           <div className="flex-1">
             <h1 className={`${shareTech.className} text-4xl md:text-5xl font-bold mb-4 text-green-500`}>
-                Hey there!
+                Hey there! I&apos;m Alex.
             </h1>
             <p className={`${play.className} text-lg`}>
-                And check out my cute little site.
+                Welcome to my portfolio website. Here, you can check out my work, 
+                learn about my skills and experience, and get in touch with me.
             </p>
             <p className={`${play.className} text-lg mt-4`}>
-                As you&apos;ve probably guessed by looking at the top of this page, my name is Alex, and I&apos;m a game developer and graphics programmer. 
-                Though, graphics programming is my main focus — I see it as an extension of my general love for making things pretty — I have general knowledge in game programming and software engineering.
+                I&apos;m a game developer and graphics programmer based in Los Angeles.
+                Graphics programming is my main focus — it grew out of my love for making
+                things look good — but I also have a solid foundation in general game
+                programming and software engineering.
             </p>
           </div>
         </div>

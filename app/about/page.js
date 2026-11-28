@@ -18,9 +18,9 @@ export default function About() {
           </h1>
 
           {/* Picture Section */}
-          <div className="w-full md:w-1/4 md:float-right md:ml-6 mb-4">
+          <div className="w-full md:w-1/3 md:float-right md:ml-6 mb-4">
             <Image
-              src={assets.temp_photo}
+              src={assets.about_photo}
               alt="About Me"
               className="w-full shadow-lg"
             />

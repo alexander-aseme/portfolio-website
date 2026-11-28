@@ -1,4 +1,5 @@
 import temp_photo from './temp-photo.png';
+import about_photo from './about-photo.jpg';
 import github_icon from './github-icon.png';
 import linkedin_icon from './linkedin-icon.png';
 import egyptian_ratscrew_preview from './egyptian-ratscrew-preview.png';
@@ -8,6 +9,7 @@ import heightfield_preview from './heightfield-preview.png';
 import rollercoaster_preview from './rollercoaster-preview.png';
 import raytracing_preview from './raytracing-preview.png';
 import game_engine_preview from './game-engine-preview.png';
+import chess_engine_preview from './chess-engine-preview.png';
 import egyptian_ratscrew_image from './egyptian-ratscrew-image.png';
 import portal_clone_image from './portal-clone-image.png';
 import image_000 from './000.png';
@@ -19,6 +21,7 @@ import image_005 from './005.png';
 
 export const assets = {
     temp_photo,
+    about_photo,
     github_icon,
     linkedin_icon,
     egyptian_ratscrew_preview,
@@ -28,6 +31,7 @@ export const assets = {
     rollercoaster_preview,
     raytracing_preview,
     game_engine_preview,
+    chess_engine_preview,
     egyptian_ratscrew_image,
     portal_clone_image,
     image_000,

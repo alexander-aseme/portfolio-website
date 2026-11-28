@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Minimal page that runs the Emscripten build of the chess game.
+  It is embedded in /projects/chess-engine through an iframe.
+  chess.js / chess.wasm / chess.data come from scripts/build-chess.sh.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;           /* arrow keys step through moves, they shouldn't scroll */
+      background: #292624;        /* matches the game's clear colour */
+    }
+    /* The game renders at 1040x760; Emscripten's GLFW maps mouse coordinates
+       when the canvas is scaled with CSS, so just stretch it to the frame. */
+    #canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+    #status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8e6e3;
+      font: 16px system-ui, sans-serif;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="status">Loading…</div>
+  <script>
+    var statusEl = document.getElementById('status');
+    var Module = {
+      canvas: document.getElementById('canvas'),
+      setStatus: function (text) { statusEl.textContent = text; },
+      onRuntimeInitialized: function () { statusEl.remove(); },
+      print: function (t) { console.log(t); },
+      printErr: function (t) { console.error(t); },
+    };
+    // Keyboard input (arrows, F, N, Esc...) needs the frame focused.
+    document.addEventListener('mousedown', function () { window.focus(); });
+    window.addEventListener('error', function () {
+      if (statusEl.isConnected) statusEl.textContent = 'The game failed to load (WebGL 2 is required).';
+    });
+  </script>
+  <script async src="chess.js"></script>
+</body>
+</html>
