@@ -36,12 +36,7 @@ export default function ProjectPage({ params }) {
             </h1>
           </div>
           <div className="text-lg text-gray-700 dark:text-gray-300 mb-4">{project.description}</div>
-        </div>
-
-        {/* The demo gets more width than the text */}
-        {project.media && <div className="px-5 md:px-[6%] mt-8">{project.media}</div>}
-
-        <div className="px-5 md:px-[18%]">
+          {project.media && <div className="mt-8">{project.media}</div>}
           <div className="border-b-2 border-gray-300 dark:border-gray-700 mb-8"></div>
           {project.details}
         </div>

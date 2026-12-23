@@ -1,13 +1,12 @@
 import React from 'react';
 
-// Large, centered frame for a project's demo (an iframe, video or image).
-// It grows until it is about as tall as the window, so the whole demo stays in view,
-// and never gets narrower than the text column on wider screens.
+// Frame for a project's demo (an iframe, video or image). It fills the text column, so
+// its edges line up with the text.
 const ProjectMedia = ({ ratio, caption, children }) => (
   <figure className="mb-10">
     <div
-      className="mx-auto shadow-lg [&>*]:block [&>*]:w-full [&>*]:h-full"
-      style={{ aspectRatio: ratio, width: `min(100%, max(64vw, ${(88 * ratio).toFixed(1)}svh))` }}
+      className="w-full shadow-lg [&>*]:block [&>*]:w-full [&>*]:h-full"
+      style={{ aspectRatio: ratio }}
     >
       {children}
     </div>
