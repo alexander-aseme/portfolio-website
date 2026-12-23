@@ -685,20 +685,6 @@ export const projects = [
                 </p>
             </div>
         ),
-        // Shown to the right of the description, or under it on smaller windows
-        aside: (
-            <>
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500`}>
-                    Play The Game!
-                </h3>
-                <iframe
-                    src="https://itch.io/embed/3178874"
-                    height="167"
-                    title="Silly Masterpiece by clwangUSC"
-                    className="block w-full max-w-[552px] mx-auto border-0 shadow-lg"
-                ></iframe>
-            </>
-        ),
         media: (
             <ProjectMedia
                 ratio={1728 / 1080}
@@ -715,20 +701,36 @@ export const projects = [
             <div>
                 {/* Text Section */}
                 <div className="text-lg text-gray-700 dark:text-gray-300">
-                    <p className={`${play.className} mb-4`}>
-                        This was a two-person project developed in Unity across four sprints. 
-                        It was my first time working with Unity and learning C#, and I was responsible for building the core gameplay systems, including the drawing mechanic, object instantiation, and game logic. 
-                        I implemented all the physics-based interactions from scratch, such as drawing gameobjects, collider generation, laser reflection based on surface normals, and bi-directional portals with velocity preservation.
-                    </p>
-                    <p className={`${play.className} mb-4`}>
-                        The idea behind the game was to combined our shared interests in puzzles and drawing/creativity. 
-                        The design embraced a whimsical tone with a sketchbook visual style. 
-                        Players could draw freely on the screen, and the game would convert their strokes into physical game objects — whether they were platforms, mirrors, or linked portals. 
-                        These drawings persisted throughout each level run, encouraging creativity, improvisation, and sometimes chaotic problem-solving.
-                    </p>
-                    <p className={`${play.className} mb-4`}>
-                        The game was selected for showcase at the USC 2025 Games Expo and remains available to play on itch.io.
-                    </p>
+                    {/* Write-up, with the itch.io link on the right (or underneath on smaller windows) */}
+                    <div className="grid gap-x-10 gap-y-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+                        <div>
+                            <p className={`${play.className} mb-4`}>
+                                This was a two-person project developed in Unity across four sprints. 
+                                It was my first time working with Unity and learning C#, and I was responsible for building the core gameplay systems, including the drawing mechanic, object instantiation, and game logic. 
+                                I implemented all the physics-based interactions from scratch, such as drawing gameobjects, collider generation, laser reflection based on surface normals, and bi-directional portals with velocity preservation.
+                            </p>
+                            <p className={`${play.className} mb-4`}>
+                                The idea behind the game was to combined our shared interests in puzzles and drawing/creativity. 
+                                The design embraced a whimsical tone with a sketchbook visual style. 
+                                Players could draw freely on the screen, and the game would convert their strokes into physical game objects — whether they were platforms, mirrors, or linked portals. 
+                                These drawings persisted throughout each level run, encouraging creativity, improvisation, and sometimes chaotic problem-solving.
+                            </p>
+                            <p className={`${play.className} mb-4`}>
+                                The game was selected for showcase at the USC 2025 Games Expo and remains available to play on itch.io.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500`}>
+                                Play The Game!
+                            </h3>
+                            <iframe
+                                src="https://itch.io/embed/3178874"
+                                height="167"
+                                title="Silly Masterpiece by clwangUSC"
+                                className="block w-full max-w-[552px] mx-auto border-0 shadow-lg"
+                            ></iframe>
+                        </div>
+                    </div>
         
                     <div className="clear-both grid gap-x-12 lg:grid-cols-2">
                         <section>

@@ -35,10 +35,7 @@ export default function ProjectPage({ params }) {
               {project.title}
             </h1>
           </div>
-          <div className={`text-lg text-gray-700 dark:text-gray-300 mb-4 ${project.aside ? 'grid gap-x-10 gap-y-4 xl:grid-cols-[minmax(0,1fr)_340px]' : ''}`}>
-            {project.description}
-            {project.aside && <div>{project.aside}</div>}
-          </div>
+          <div className="text-lg text-gray-700 dark:text-gray-300 mb-4">{project.description}</div>
           {project.media && <div className="mt-8">{project.media}</div>}
           <div className="border-b-2 border-gray-300 dark:border-gray-700 mb-8"></div>
           {project.details}
