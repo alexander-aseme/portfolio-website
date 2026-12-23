@@ -20,26 +20,32 @@ export default function ProjectPage({ params }) {
   return (
     <>
       <NavBar activePage="projects" />
-      <div className="w-full px-[18%] my-15">
-        <div className="flex items-center gap-4 mb-8">
-          <button
-            onClick={() => router.back()}
-            className="text-green-500 text-2xl hover:text-green-700 dark:hover:text-green-400"
-            aria-label="Back"
-            type="button"
-          >
-            ←
-          </button>
-          <h1 className={`${shareTech.className} text-4xl md:text-5xl font-bold text-green-500`}>
-            {project.title}
-          </h1>
+      <main className="w-full my-10 md:my-15">
+        <div className="px-5 md:px-[18%]">
+          <div className="flex items-center gap-4 mb-6">
+            <button
+              onClick={() => router.back()}
+              className="text-green-500 text-2xl hover:text-green-700 dark:hover:text-green-400"
+              aria-label="Back"
+              type="button"
+            >
+              ←
+            </button>
+            <h1 className={`${shareTech.className} text-4xl md:text-5xl font-bold text-green-500`}>
+              {project.title}
+            </h1>
+          </div>
+          <div className="text-lg text-gray-700 dark:text-gray-300 mb-4">{project.description}</div>
         </div>
-        <div className="text-lg text-gray-700 dark:text-gray-300 mb-4">{project.description}</div>
-        <div className="border-b-2 border-gray-300 dark:border-gray-700 mb-8"></div>
-        <div>
+
+        {/* The demo gets more width than the text */}
+        {project.media && <div className="px-5 md:px-[6%] mt-8">{project.media}</div>}
+
+        <div className="px-5 md:px-[18%]">
+          <div className="border-b-2 border-gray-300 dark:border-gray-700 mb-8"></div>
           {project.details}
         </div>
-      </div>
+      </main>
     </>
   );
 }

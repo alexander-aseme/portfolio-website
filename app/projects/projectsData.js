@@ -1,6 +1,7 @@
 import { assets } from '@/assets/assets';
 import { play } from '@/app/fonts';
 import Image from 'next/image';
+import ProjectMedia from '@/app/components/ProjectMedia';
 
 export const projects = [
     {
@@ -17,6 +18,22 @@ export const projects = [
                     It runs natively and in the browser through WebAssembly, so you can try it right on this page!
                 </p>
             </div>
+        ),
+        media: (
+            <ProjectMedia
+                ratio={1200 / 750}
+                caption={<>
+                    Drag to orbit, right-drag to pan and scroll to zoom. Click inside the viewer to use the keyboard: <strong>1–9</strong> and <strong>0</strong> switch looks, <strong>C</strong> toggles split-screen, <strong>Space</strong> spins the turntable, and <strong>Tab</strong> switches to the reference shading.
+                    You can also drop your own <strong>.glb</strong> model onto it.
+                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
+                </>}
+            >
+                <iframe
+                    src="https://alexander-aseme.github.io/lookdev/"
+                    title="Lookdev"
+                    allow="fullscreen"
+                ></iframe>
+            </ProjectMedia>
         ),
         details: (
             <div className="text-lg text-gray-700 dark:text-gray-300">
@@ -39,67 +56,51 @@ export const projects = [
 
                 <div className="mt-8">
                     <Image src={assets.lookdev_styles} alt="The ten built-in looks rendered on the same model" className="w-full shadow-lg" />
-                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
+                    <p className={`${play.className} text-sm text-center text-gray-500 dark:text-gray-400 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
                 </div>
 
                 <div className="mt-8">
-                    <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] shadow-lg" />
-                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
+                    <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] mx-auto shadow-lg" />
+                    <p className={`${play.className} text-sm text-center text-gray-500 dark:text-gray-400 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
                 </div>
 
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Ten built-in looks, every layer editable live in an ImGui panel</li>
-                    <li>Halftone dots, lines, crosshatching and Bayer dithering in screen, anchored or object space</li>
-                    <li>Depth and normal edge-detected outlines with misregistration offset</li>
-                    <li>Physically based (GGX) and Blinn-Phong reference shading for comparison</li>
-                    <li>glTF 2.0 / GLB loading with textures, plus drag-and-drop</li>
-                    <li>Move, rotate and scale gizmos with an orbit camera</li>
-                    <li>Split-screen comparison between any two looks</li>
-                    <li>Undo/redo and versioned JSON style files, covered by unit tests</li>
-                    <li>Turntable with stepped 12 fps rotation for a hand-animated feel</li>
-                    <li>Shader hot reload that keeps the last working shader on errors</li>
-                    <li>Cross-platform builds, tests and web deployment on GitHub Actions</li>
-                </ul>
-
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>Type:</strong> Rendering / Tools</li>
-                    <li><strong>Rendering API:</strong> OpenGL 3.3 / WebGL 2</li>
-                    <li><strong>Language:</strong> C++20 and GLSL</li>
-                    <li><strong>Libraries:</strong> GLFW, Dear ImGui, ImGuizmo, cgltf, glm, nlohmann/json</li>
-                    <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
-                    <li><strong>Special Skills:</strong> non-photorealistic rendering, post-processing, tools and UI design, cross-platform rendering</li>
-                    <li><strong>Source:</strong> <a href="https://github.com/alexander-aseme/lookdev" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">github.com/alexander-aseme/lookdev</a></li>
-                </ul>
-
-                {/* Try It Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Try It!
-                </h3>
-                <p className={`${play.className} mb-4`}>
-                    Drag to orbit, right-drag to pan and scroll to zoom. Click inside the viewer to use the keyboard: <strong>1–9</strong> and <strong>0</strong> switch looks, <strong>C</strong> toggles split-screen, <strong>Space</strong> spins the turntable, and <strong>Tab</strong> switches to the reference shading.
-                    You can also drop your own <strong>.glb</strong> model onto it.
-                </p>
-                <div className="flex mt-8">
-                    <iframe
-                        src="https://alexander-aseme.github.io/lookdev/"
-                        width="1200"
-                        height="750"
-                        className="w-full max-w-[1200px] h-auto aspect-[1200/750] shadow-lg"
-                        title="Lookdev"
-                        allow="fullscreen"
-                    ></iframe>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Ten built-in looks, every layer editable live in an ImGui panel</li>
+                            <li>Halftone dots, lines, crosshatching and Bayer dithering in screen, anchored or object space</li>
+                            <li>Depth and normal edge-detected outlines with misregistration offset</li>
+                            <li>Physically based (GGX) and Blinn-Phong reference shading for comparison</li>
+                            <li>glTF 2.0 / GLB loading with textures, plus drag-and-drop</li>
+                            <li>Move, rotate and scale gizmos with an orbit camera</li>
+                            <li>Split-screen comparison between any two looks</li>
+                            <li>Undo/redo and versioned JSON style files, covered by unit tests</li>
+                            <li>Turntable with stepped 12 fps rotation for a hand-animated feel</li>
+                            <li>Shader hot reload that keeps the last working shader on errors</li>
+                            <li>Cross-platform builds, tests and web deployment on GitHub Actions</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>Type:</strong> Rendering / Tools</li>
+                            <li><strong>Rendering API:</strong> OpenGL 3.3 / WebGL 2</li>
+                            <li><strong>Language:</strong> C++20 and GLSL</li>
+                            <li><strong>Libraries:</strong> GLFW, Dear ImGui, ImGuizmo, cgltf, glm, nlohmann/json</li>
+                            <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
+                            <li><strong>Special Skills:</strong> non-photorealistic rendering, post-processing, tools and UI design, cross-platform rendering</li>
+                            <li><strong>Source:</strong> <a href="https://github.com/alexander-aseme/lookdev" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">github.com/alexander-aseme/lookdev</a></li>
+                        </ul>
+                    </section>
                 </div>
-                <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>
-                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
-                </p>
+
             </div>
         ),
         previewImage: assets.lookdev_preview,
@@ -119,6 +120,22 @@ export const projects = [
                     You can play it right on this page!
                 </p>
             </div>
+        ),
+        media: (
+            <ProjectMedia
+                ratio={1040 / 760}
+                caption={<>
+                    Pick an opponent and time control from the menu, then drag or click pieces to move.
+                    Click inside the board to use the keyboard: <strong>←/→</strong> step through moves, <strong>F</strong> flips the board, <strong>N</strong> starts the next game, and <strong>Esc</strong> opens the menu.
+                    Prefer more room? <a href="https://alexander-aseme.github.io/chess-engine/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
+                </>}
+            >
+                <iframe
+                    src="https://alexander-aseme.github.io/chess-engine/"
+                    title="Chess Engine"
+                    allow="fullscreen"
+                ></iframe>
+            </ProjectMedia>
         ),
         details: (
             <div className="text-lg text-gray-700 dark:text-gray-300">
@@ -140,52 +157,40 @@ export const projects = [
                     Since the browser build has no threads, the engine is also compiled as a separate WebAssembly module that runs in a Web Worker, so the board stays responsive while the computer thinks.
                 </p>
 
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Fully legal move generation, passing every standard perft test</li>
-                    <li>Computer opponent at four strengths, playing White, Black, or a random colour</li>
-                    <li>Alpha-beta search with iterative deepening, quiescence, and move ordering</li>
-                    <li>Transposition table with Zobrist hashing</li>
-                    <li>Drag-and-drop or click-to-move, promotion picker, and board flipping</li>
-                    <li>Clickable move list with undo/redo through the game</li>
-                    <li>Chess clocks, match scoring, and draw detection</li>
-                    <li>Batched 2D OpenGL renderer with HiDPI support and custom font rendering</li>
-                    <li>Cross-platform builds and tests on GitHub Actions</li>
-                </ul>
-
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>Genre:</strong> Board Game</li>
-                    <li><strong>Engine:</strong> Custom (GLFW + OpenGL 3.3 / WebGL 2)</li>
-                    <li><strong>Language:</strong> C++20 and GLSL</li>
-                    <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
-                    <li><strong>Version Control:</strong> Git</li>
-                    <li><strong>Special Skills:</strong> game tree search, engine testing with perft, cross-platform rendering, WebAssembly</li>
-                </ul>
-
-                {/* Play The Game Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Play The Game!
-                </h3>
-                <p className={`${play.className} mb-4`}>
-                    Pick an opponent and time control from the menu, then drag or click pieces to move.
-                    Click inside the board to use the keyboard: <strong>←/→</strong> step through moves, <strong>F</strong> flips the board, <strong>N</strong> starts the next game, and <strong>Esc</strong> opens the menu.
-                </p>
-                <div className="flex mt-8">
-                    <iframe
-                        src="/chess/index.html"
-                        width="1040"
-                        height="760"
-                        className="w-full max-w-[1040px] h-auto aspect-[1040/760] shadow-lg"
-                        title="Chess Engine"
-                    ></iframe>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Fully legal move generation, passing every standard perft test</li>
+                            <li>Computer opponent at four strengths, playing White, Black, or a random colour</li>
+                            <li>Alpha-beta search with iterative deepening, quiescence, and move ordering</li>
+                            <li>Transposition table with Zobrist hashing</li>
+                            <li>Drag-and-drop or click-to-move, promotion picker, and board flipping</li>
+                            <li>Clickable move list with undo/redo through the game</li>
+                            <li>Chess clocks, match scoring, and draw detection</li>
+                            <li>Batched 2D OpenGL renderer with HiDPI support and custom font rendering</li>
+                            <li>Cross-platform builds and tests on GitHub Actions</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>Genre:</strong> Board Game</li>
+                            <li><strong>Engine:</strong> Custom (GLFW + OpenGL 3.3 / WebGL 2)</li>
+                            <li><strong>Language:</strong> C++20 and GLSL</li>
+                            <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
+                            <li><strong>Version Control:</strong> Git</li>
+                            <li><strong>Special Skills:</strong> game tree search, engine testing with perft, cross-platform rendering, WebAssembly</li>
+                        </ul>
+                    </section>
                 </div>
+
             </div>
         ),
         previewImage: assets.chess_engine_preview,
@@ -217,43 +222,35 @@ export const projects = [
                     Collision detection was implemented with AABBs, and a multithreaded job system allowed asynchronous processing of tasks like culling and animation.
                 </p>
         
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Textured 3D mesh rendering with per-object material parameters</li>
-                    <li>Depth-based visibility using z-buffering</li>
-                    <li>Real-time Phong lighting (ambient, directional, specular)</li>
-                    <li>Hierarchical animation system with skinning support</li>
-                    <li>Tangent-space normal mapping</li>
-                    <li>Collision detection with bounding boxes and raycasting</li>
-                    <li>Post-processing bloom effect using Gaussian blur</li>
-                </ul>
-        
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>Rendering API:</strong> Direct3D 11</li>
-                    <li><strong>Language:</strong> C++</li>
-                    <li><strong>Special Skills:</strong> SIMD, writing shaders in HLSL, parallel programming</li>
-                </ul>
-                {/* Project Demo Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Project Demo
-                </h3>
-                <div className="flex mt-8">
-                    <iframe
-                        src="https://drive.google.com/file/d/1DzLg8jU8EyIGzFXmVTpCbhzuUk3-jS4q/preview"
-                        width="533"
-                        height="300"
-                        allow="autoplay"
-                        className="shadow-lg"
-                        title="Project Demo"
-                    ></iframe>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Textured 3D mesh rendering with per-object material parameters</li>
+                            <li>Depth-based visibility using z-buffering</li>
+                            <li>Real-time Phong lighting (ambient, directional, specular)</li>
+                            <li>Hierarchical animation system with skinning support</li>
+                            <li>Tangent-space normal mapping</li>
+                            <li>Collision detection with bounding boxes and raycasting</li>
+                            <li>Post-processing bloom effect using Gaussian blur</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>Rendering API:</strong> Direct3D 11</li>
+                            <li><strong>Language:</strong> C++</li>
+                            <li><strong>Special Skills:</strong> SIMD, writing shaders in HLSL, parallel programming</li>
+                        </ul>
+                    </section>
                 </div>
+        
             </div>
         ),
         previewImage: assets.game_engine_preview,
@@ -288,39 +285,44 @@ export const projects = [
                     Output scenes were defined in plain-text description files, and results were written directly to screen or JPEG images.
                 </p>
         
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Full CPU ray tracing with no GPU rendering</li>
-                    <li>Triangle and sphere intersection</li>
-                    <li>Per-light Phong shading with smooth interpolation</li>
-                    <li>Shadow ray casting for hard shadows</li>
-                    <li>Configurable global ambient lighting</li>
-                    <li>Scene loading from custom .scene files</li>
-                    <li>640×480 image output with optional JPEG saving</li>
-                </ul>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Full CPU ray tracing with no GPU rendering</li>
+                            <li>Triangle and sphere intersection</li>
+                            <li>Per-light Phong shading with smooth interpolation</li>
+                            <li>Shadow ray casting for hard shadows</li>
+                            <li>Configurable global ambient lighting</li>
+                            <li>Scene loading from custom .scene files</li>
+                            <li>640×480 image output with optional JPEG saving</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>Language:</strong> C++</li>
+                            <li><strong>Special Skills:</strong> ray-surface intersection math, ray tracing, barycentric interpolation</li>
+                        </ul>
+                    </section>
+                </div>
         
                 {/* Extra Credit Features Section */}
                 <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                     Extra Credit Features
                 </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
+                <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
                     <li>Recursive reflections with depth control</li>
                     <li>Randomized supersampling for anti-aliasing</li>
                     <li>Soft shadows via multi-sample area light simulation</li>
                 </ul>
-        
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>Language:</strong> C++</li>
-                    <li><strong>Special Skills:</strong> ray-surface intersection math, ray tracing, barycentric interpolation</li>
-                </ul>
-        
+
                 {/* Gallery Section */}
                 <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                     Gallery
@@ -432,6 +434,18 @@ export const projects = [
                 </p>
             </div>
         ),
+        media: (
+            <ProjectMedia
+                ratio={1280 / 720}
+            >
+                <video
+                    src="/videos/rollercoaster.mp4"
+                    controls
+                    preload="metadata"
+                    aria-label="Rollercoaster Simulation demo"
+                ></video>
+            </ProjectMedia>
+        ),
         details: (
             <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
@@ -440,55 +454,47 @@ export const projects = [
                     The rail geometry was rendered using triangle strips and a ground plane was rendered undeneath the rollercoaster.
                 </p>
         
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Spline-based rail track using Catmull-Rom interpolation</li>
-                    <li>First-person ride camera with tangent-aligned orientation</li>
-                    <li>Triangle-strip mesh generation of roller coaster rail</li>
-                    <li>Dual shader programs for lighting (Phong) and textured ground</li>
-                    <li>Phong shading with directional light on rail geometry</li>
-                    <li>Textured terrain and animated ride experience</li>
-                    <li>Animation output via frame-by-frame screenshots</li>
-                </ul>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Spline-based rail track using Catmull-Rom interpolation</li>
+                            <li>First-person ride camera with tangent-aligned orientation</li>
+                            <li>Triangle-strip mesh generation of roller coaster rail</li>
+                            <li>Dual shader programs for lighting (Phong) and textured ground</li>
+                            <li>Phong shading with directional light on rail geometry</li>
+                            <li>Textured terrain and animated ride experience</li>
+                            <li>Animation output via frame-by-frame screenshots</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>API:</strong> OpenGL 3.2 Core Profile</li>
+                            <li><strong>Language:</strong> C++ and GLSL</li>
+                            <li><strong>Special Skills:</strong> Spline math, writing shaders in HLSL, animation (by moving camera)</li>
+                        </ul>
+                    </section>
+                </div>
         
                 {/* Extra Credit Features Section */}
                 <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                     Extra Credit Features
                 </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside mb-4`}>
+                <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6 mb-4`}>
                     <li><strong>Element Arrays and triangle Strip Rendering:</strong> Building on the heighfiled project, I already had these implemented, though indexing the rails with triangle strips proved very difficult.</li>
                     <li><strong>T-Shaped Rail Cross-Section:</strong> Initially rendered as just a rectangle, I further added a T-shaped cross-section to the rail geometry.</li>
                     <li><strong>Double rails:</strong> Initially rendered as a single rail underneath the camera, I further created two parallel rails below the camera on either side.</li>
                     <li><strong>Heightfield Renderer:</strong> I reused the heightfield renderer from the previous project to render the ground plane.</li>
                     <li><strong>Colorfield-based Ground Shading:</strong> I used a colorfield to shade the ground plane in the vertex shader.</li>
                 </ul>
-        
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>API:</strong> OpenGL 3.2 Core Profile</li>
-                    <li><strong>Language:</strong> C++ and GLSL</li>
-                    <li><strong>Special Skills:</strong> Spline math, writing shaders in HLSL, animation (by moving camera)</li>
-                </ul>
-        
-                {/* Project Demo Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Project Demo
-                </h3>
-                <div className="flex mt-8">
-                    <video
-                        src="/videos/rollercoaster.mp4"
-                        controls
-                        preload="metadata"
-                        className="w-full max-w-[533px] shadow-lg"
-                        aria-label="Rollercoaster Simulation demo"
-                    ></video>
-                </div>
+
             </div>
         ),
         previewImage: assets.rollercoaster_preview,
@@ -513,6 +519,18 @@ export const projects = [
                 </p>
             </div>
         ),
+        media: (
+            <ProjectMedia
+                ratio={1280 / 720}
+            >
+                <video
+                    src="/videos/heightfields.mp4"
+                    controls
+                    preload="metadata"
+                    aria-label="Rendering Heightfields demo"
+                ></video>
+            </ProjectMedia>
+        ),
         details: (
             <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
@@ -524,51 +542,43 @@ export const projects = [
                     The scale parameter linearly scales the height of the terrain, while the exponent parameter determines the degree applied to the height value (which also affects the final color).
                 </p>
         
-                {/* Key Features Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Key Features
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li>Interactive terrain navigation (rotate, scale, translate via mouse input)</li>
-                    <li>Supports four render modes: points, wireframe, triangles, and smooth-shaded triangles</li>
-                    <li>Vertex neighbor smoothing logic implemented in vertex shader</li>
-                    <li>Screenshot-based animation capture system</li>
-                </ul>
+                <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                    <section>
+                        {/* Key Features Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Key Features
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li>Interactive terrain navigation (rotate, scale, translate via mouse input)</li>
+                            <li>Supports four render modes: points, wireframe, triangles, and smooth-shaded triangles</li>
+                            <li>Vertex neighbor smoothing logic implemented in vertex shader</li>
+                            <li>Screenshot-based animation capture system</li>
+                        </ul>
+                    </section>
+                    <section>
+                        {/* Technical Details Section */}
+                        <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                            Technical Details
+                        </h3>
+                        <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                            <li><strong>API:</strong> OpenGL 3.2 Core Profile</li>
+                            <li><strong>Language:</strong> C++ and GLSL</li>
+                            <li><strong>Special Skills:</strong> VBO/VAO management, writing shaders in HLSL</li>
+                        </ul>
+                    </section>
+                </div>
 
                 {/* Extra Credit Features Section */}
                 <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                     Extra Credit Features
                 </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside mb-4`}>
+                <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6 mb-4`}>
                     <li><strong>Element Arrays:</strong> I used indexed rendering to avoid vertex duplication and reduce memory footprint, particularly for large meshes.</li>
                     <li><strong>Triangle Strip Rendering:</strong> For triangle mode, I used GL_TRIANGLE_STRIP wherever feasible to further reduce redundant geometry.</li>
                     <li><strong>Jet Colormap Mode:</strong> Added an alternate shader-based colormap for height visualization.</li>
                     <li><strong>Wireframe Overlay:</strong> Implemented a combined mode that draws wireframes over solid triangles.</li>
                 </ul>
-        
-                {/* Technical Details Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Technical Details
-                </h3>
-                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                    <li><strong>API:</strong> OpenGL 3.2 Core Profile</li>
-                    <li><strong>Language:</strong> C++ and GLSL</li>
-                    <li><strong>Special Skills:</strong> VBO/VAO management, writing shaders in HLSL</li>
-                </ul>
-        
-                {/* Project Demo Section */}
-                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                    Project Demo
-                </h3>
-                <div className="flex mt-8">
-                    <video
-                        src="/videos/heightfields.mp4"
-                        controls
-                        preload="metadata"
-                        className="w-full max-w-[533px] shadow-lg"
-                        aria-label="Rendering Heightfields demo"
-                    ></video>
-                </div>
+
             </div>
         ),
         previewImage: assets.heightfield_preview,
@@ -592,18 +602,15 @@ export const projects = [
                 </p>
             </div>
         ),
+        media: (
+            <ProjectMedia
+                ratio={2048 / 1590}
+            >
+                <Image src={assets.portal_clone_image} alt="Portal Clone" sizes="100vw" />
+            </ProjectMedia>
+        ),
         details: (
             <div className="relative">
-                {/* Image Section */}
-                <div className="w-full md:w-[calc(100%/2)] md:float-right md:ml-6 mb-4">
-                    <Image
-                    src={assets.portal_clone_image}
-                    alt='Portal Clone'
-                    width={400}
-                    height={400}
-                    className="w-full shadow-lg"
-                    />
-                </div>
                 {/* Text Section */}
                 <div className="text-lg text-gray-700 dark:text-gray-300">
                     <p className={`${play.className} mb-4`}>
@@ -621,48 +628,39 @@ export const projects = [
                         VO triggers loaded sequences of audio lines with associated subtitles, optionally opening doors or loading new levels after playback. 
                     </p>
         
-                    {/* Key Features Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Key Features
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li>First-person movement, gravity, and physics-based jumping</li>
-                        <li>Blue/orange portal placement using raycasting and segment casts</li>
-                        <li>Recursive portal rendering with dynamic camera clipping</li>
-                        <li>Portal teleportation preserving forward vector and velocity</li>
-                        <li>Energy pellet puzzles with launchers, catchers, and doors</li>
-                        <li>Turret AI with search, track, fire, fall, and shutdown states</li>
-                        <li>Volume falloff audio system tied to actor distance</li>
-                        <li>Voiceover triggers with sequential audio and subtitles</li>
-                        <li>HUD damage indicators and player death VO taunts</li>
-                        <li>Deterministic input replay system for speedruns/debugging</li>
-                    </ul>
-        
-                    {/* Technical Details Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Technical Details
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li><strong>Genre:</strong> Puzzle Platformer (First-Person)</li>
-                        <li><strong>Engine:</strong> Custom (SDL + OpenGL)</li>
-                        <li><strong>Language:</strong> C++</li>
-                        <li><strong>Version Control:</strong> Git</li>
-                    </ul>
-        
-                    {/* Project Demo Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Project Demo
-                    </h3>
-                    <div className="flex mt-8">
-                        <iframe
-                            src="https://drive.google.com/file/d/1RBknLMzJg-SHAlaWV3dhIefF95W-4kqG/preview"
-                            width="533"
-                            height="300"
-                            allow="autoplay"
-                            className="shadow-lg"
-                            title="Project Demo"
-                        ></iframe>
+                    <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                        <section>
+                            {/* Key Features Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Key Features
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li>First-person movement, gravity, and physics-based jumping</li>
+                                <li>Blue/orange portal placement using raycasting and segment casts</li>
+                                <li>Recursive portal rendering with dynamic camera clipping</li>
+                                <li>Portal teleportation preserving forward vector and velocity</li>
+                                <li>Energy pellet puzzles with launchers, catchers, and doors</li>
+                                <li>Turret AI with search, track, fire, fall, and shutdown states</li>
+                                <li>Volume falloff audio system tied to actor distance</li>
+                                <li>Voiceover triggers with sequential audio and subtitles</li>
+                                <li>HUD damage indicators and player death VO taunts</li>
+                                <li>Deterministic input replay system for speedruns/debugging</li>
+                            </ul>
+                        </section>
+                        <section>
+                            {/* Technical Details Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Technical Details
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li><strong>Genre:</strong> Puzzle Platformer (First-Person)</li>
+                                <li><strong>Engine:</strong> Custom (SDL + OpenGL)</li>
+                                <li><strong>Language:</strong> C++</li>
+                                <li><strong>Version Control:</strong> Git</li>
+                            </ul>
+                        </section>
                     </div>
+
                 </div>
             </div>
         ),
@@ -687,18 +685,20 @@ export const projects = [
                 </p>
             </div>
         ),
+        media: (
+            <ProjectMedia
+                ratio={1728 / 1080}
+            >
+                <video
+                    src="/videos/draw-the-way.mp4"
+                    controls
+                    preload="metadata"
+                    aria-label="Draw The Way trailer"
+                ></video>
+            </ProjectMedia>
+        ),
         details: (
             <div>
-                {/* Video Section */}
-                <div className="w-full lg:w-[calc(100%/1.7)] lg:float-right lg:ml-6 mb-4">
-                    <video
-                        src="/videos/draw-the-way.mp4"
-                        controls
-                        preload="metadata"
-                        className="w-full shadow-lg"
-                        aria-label="Draw The Way trailer"
-                    ></video>
-                </div>
                 {/* Text Section */}
                 <div className="text-lg text-gray-700 dark:text-gray-300">
                     <p className={`${play.className} mb-4`}>
@@ -716,46 +716,51 @@ export const projects = [
                         The game was selected for showcase at the USC 2025 Games Expo and remains available to play on itch.io.
                     </p>
         
-                    {/* Key Features Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Key Features
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li>Freeform drawing system with real-time physics (using procedural edge collider and line renderer generation)</li>
-                        <li>Player-placed mirrors that reflect laser beams at accurate angles using raycasting</li>
-                        <li>Teleportation portals with preserved momentum using quaternions</li>
-                        <li>Three main levels, each with a target</li>
-                    </ul>
-        
-                    {/* Technical Details Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Technical Details
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li><strong>Genre:</strong> Puzzle, Platformer</li>
-                        <li><strong>Game Engine:</strong> Unity</li>
-                        <li><strong>Language:</strong> C#</li>
-                        <li><strong>Version Control:</strong> Perforce</li>
-                        <li><strong>Special Skills:</strong></li>
-                        <ul className="list-disc list-inside ml-6">
-                            <li>Designating tasks and working with a burndown chart</li>
-                            <li>Technical presentation</li>
-                            <li>Gathering and incorporating playtestest data</li>
-                        </ul>
-                    </ul>
-        
+                    <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                        <section>
+                            {/* Key Features Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Key Features
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li>Freeform drawing system with real-time physics (using procedural edge collider and line renderer generation)</li>
+                                <li>Player-placed mirrors that reflect laser beams at accurate angles using raycasting</li>
+                                <li>Teleportation portals with preserved momentum using quaternions</li>
+                                <li>Three main levels, each with a target</li>
+                            </ul>
+                        </section>
+                        <section>
+                            {/* Technical Details Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Technical Details
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li><strong>Genre:</strong> Puzzle, Platformer</li>
+                                <li><strong>Game Engine:</strong> Unity</li>
+                                <li><strong>Language:</strong> C#</li>
+                                <li><strong>Version Control:</strong> Perforce</li>
+                                <li><strong>Special Skills:</strong></li>
+                                <ul className="list-disc list-outside pl-6">
+                                    <li>Designating tasks and working with a burndown chart</li>
+                                    <li>Technical presentation</li>
+                                    <li>Gathering and incorporating playtestest data</li>
+                                </ul>
+                            </ul>
+                        </section>
+                    </div>
+
                     {/* Play The Game Section */}
                     <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                         Play The Game!
                     </h3>
-                    <div className="flex mt-8">
+                    <div className="flex justify-center mt-8">
                         <iframe
                             src="https://itch.io/embed/3178874"
                             height="167"
                             frameBorder="0"
                             width="552"
                             title="Silly Masterpiece by clwangUSC"
-                            className="shadow-lg"
+                            className="max-w-full shadow-lg"
                         ></iframe>
                     </div>
                 </div>
@@ -779,6 +784,18 @@ export const projects = [
                 </p>
             </div>
         ),
+        media: (
+            <ProjectMedia
+                ratio={1374 / 720}
+            >
+                <video
+                    src="/videos/egyptian-ratscrew.mp4"
+                    controls
+                    preload="metadata"
+                    aria-label="Egyptian Ratscrew demo"
+                ></video>
+            </ProjectMedia>
+        ),
         details: (
             <div>
                 {/* Image Section */}
@@ -800,44 +817,36 @@ export const projects = [
                         As the main gameplay programmer, I implemented most of the core logic and all client-side features on top of a teammate&apos;s networking infrastructure. I handled the full turn and slap state machine, designed an event-driven UI using libGDX&apos;s scene2d system, and enforced all game rules with strict input validation and rollback-safe transitions. This was my first-ever game project, and learning both Java and libGDX from scratch gave me a crash course in real-time multiplayer systems, rendering frameworks, and clean game architecture. The experience also helped kickstart my broader interest in game development.
                     </p>
         
-                    {/* Key Features Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Key Features
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li>Real-time networked multiplayer for up to 4 players</li>
-                        <li>Full rule implementation: face card mechanics, slapping logic, player elimination</li>
-                        <li>Clean turn system with shared stack management and client/server sync</li>
-                        <li>Responsive UI that updates dynamically with game state</li>
-                        <li>Input validation system to prevent illegal moves</li>
-                        <li>GitHub for version control and collaborative workflow</li>
-                    </ul>
-        
-                    {/* Technical Details Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Technical Details
-                    </h3>
-                    <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
-                        <li><strong>Genre:</strong> Card Game</li>
-                        <li><strong>Framework:</strong> libGDX</li>
-                        <li><strong>Language:</strong> Java</li>
-                        <li><strong>Version Control:</strong> Git</li>
-                        <li><strong>Special Skills:</strong> Real-time multiplayer logic, client/server architecture, UI with scene2d</li>
-                    </ul>
-        
-                    {/* Project Demo Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Project Demo
-                    </h3>
-                    <div className="flex mt-8">
-                    <video
-                        src="/videos/egyptian-ratscrew.mp4"
-                        controls
-                        preload="metadata"
-                        className="w-full max-w-[533px] shadow-lg"
-                        aria-label="Egyptian Ratscrew demo"
-                    ></video>
-                </div>
+                    <div className="clear-both grid gap-x-12 lg:grid-cols-2">
+                        <section>
+                            {/* Key Features Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Key Features
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li>Real-time networked multiplayer for up to 4 players</li>
+                                <li>Full rule implementation: face card mechanics, slapping logic, player elimination</li>
+                                <li>Clean turn system with shared stack management and client/server sync</li>
+                                <li>Responsive UI that updates dynamically with game state</li>
+                                <li>Input validation system to prevent illegal moves</li>
+                                <li>GitHub for version control and collaborative workflow</li>
+                            </ul>
+                        </section>
+                        <section>
+                            {/* Technical Details Section */}
+                            <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                                Technical Details
+                            </h3>
+                            <ul className={`${play.className} text-lg mt-4 list-disc list-outside pl-6`}>
+                                <li><strong>Genre:</strong> Card Game</li>
+                                <li><strong>Framework:</strong> libGDX</li>
+                                <li><strong>Language:</strong> Java</li>
+                                <li><strong>Version Control:</strong> Git</li>
+                                <li><strong>Special Skills:</strong> Real-time multiplayer logic, client/server architecture, UI with scene2d</li>
+                            </ul>
+                        </section>
+                    </div>
+
                 </div>
             </div>
         ),
