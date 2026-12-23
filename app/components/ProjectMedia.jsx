@@ -11,7 +11,7 @@ const ProjectMedia = ({ ratio, caption, children }) => (
       {children}
     </div>
     {caption && (
-      <figcaption className="max-w-4xl mx-auto mt-3 text-center text-sm text-gray-500 dark:text-gray-400">
+      <figcaption className="mt-3 text-center text-sm text-gray-500 dark:text-gray-400">
         {caption}
       </figcaption>
     )}
