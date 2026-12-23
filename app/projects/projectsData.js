@@ -702,7 +702,7 @@ export const projects = [
                 {/* Text Section */}
                 <div className="text-lg text-gray-700 dark:text-gray-300">
                     {/* Write-up, with the itch.io link on the right (or underneath on smaller windows) */}
-                    <div className="grid gap-x-10 gap-y-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+                    <div className="grid gap-x-10 gap-y-4 xl:grid-cols-[minmax(0,1fr)_min(450px,50%)]">
                         <div>
                             <p className={`${play.className} mb-4`}>
                                 This was a two-person project developed in Unity across four sprints. 
