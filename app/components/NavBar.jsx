@@ -27,7 +27,7 @@ const NavBar = () => {
       <div className="w-full border-b border-gray-300 dark:border-gray-700 py-2 flex items-center justify-between px-5 lg:px-8">
         {/* Logo */}
         <div className="flex items-center">
-          <span className={`${shareTech.className} font-bold text-3xl text-black dark:text-white tracking-[0.1em]`}>
+          <span className={`${shareTech.className} font-bold text-2xl sm:text-3xl text-black dark:text-white tracking-[0.1em]`}>
             Alexander Aseme
             <span className="ml-1 mb-1 inline-block w-2 h-6 align-middle bg-green-500 animate-blink"></span>
           </span>
