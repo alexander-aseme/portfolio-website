@@ -685,6 +685,20 @@ export const projects = [
                 </p>
             </div>
         ),
+        // Shown to the right of the description, or under it on smaller windows
+        aside: (
+            <>
+                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500`}>
+                    Play The Game!
+                </h3>
+                <iframe
+                    src="https://itch.io/embed/3178874"
+                    height="167"
+                    title="Silly Masterpiece by clwangUSC"
+                    className="block w-full max-w-[552px] mx-auto border-0 shadow-lg"
+                ></iframe>
+            </>
+        ),
         media: (
             <ProjectMedia
                 ratio={1728 / 1080}
@@ -747,21 +761,6 @@ export const projects = [
                                 </ul>
                             </ul>
                         </section>
-                    </div>
-
-                    {/* Play The Game Section */}
-                    <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
-                        Play The Game!
-                    </h3>
-                    <div className="flex justify-center mt-8">
-                        <iframe
-                            src="https://itch.io/embed/3178874"
-                            height="167"
-                            frameBorder="0"
-                            width="552"
-                            title="Silly Masterpiece by clwangUSC"
-                            className="max-w-full shadow-lg"
-                        ></iframe>
                     </div>
                 </div>
             </div>
