@@ -727,7 +727,7 @@ export const projects = [
                                 src="https://itch.io/embed/3178874"
                                 height="167"
                                 title="Silly Masterpiece by clwangUSC"
-                                className="block w-full max-w-[552px] mx-auto border-0 shadow-lg"
+                                className="block w-full border-0 shadow-lg"
                             ></iframe>
                         </div>
                     </div>
