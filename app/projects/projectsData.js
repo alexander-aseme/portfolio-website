@@ -42,6 +42,11 @@ export const projects = [
                     <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
                 </div>
 
+                <div className="mt-8">
+                    <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] shadow-lg" />
+                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
+                </div>
+
                 {/* Key Features Section */}
                 <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
                     Key Features
@@ -95,11 +100,6 @@ export const projects = [
                 <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>
                     Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
                 </p>
-
-                <div className="mt-10">
-                    <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] shadow-lg" />
-                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
-                </div>
             </div>
         ),
         previewImage: assets.lookdev_preview,

@@ -11,7 +11,7 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 // Builds the tab title and link preview for a page. Leave `title` out for the home page.
 export function pageMetadata({ title, description = siteDescription, path }) {
-  const fullTitle = title ? `${title} -- ${siteName}` : siteName;
+  const fullTitle = title ? `${title} — ${siteName}` : siteName;
   const image = { url: "/og-image.png", width: 1200, height: 630, alt: siteName };
 
   return {
