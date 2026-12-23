@@ -25,7 +25,7 @@ export const projects = [
                 caption={<>
                     Drag to orbit, right-drag to pan and scroll to zoom. Click inside the viewer to use the keyboard: <strong>1–9</strong> and <strong>0</strong> switch looks, <strong>C</strong> toggles split-screen, <strong>Space</strong> spins the turntable, and <strong>Tab</strong> switches to the reference shading.
                     You can also drop your own <strong>.glb</strong> model onto it.
-                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
+                    <span className="block">Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.</span>
                 </>}
             >
                 <iframe
@@ -127,7 +127,7 @@ export const projects = [
                 caption={<>
                     Pick an opponent and time control from the menu, then drag or click pieces to move.
                     Click inside the board to use the keyboard: <strong>←/→</strong> step through moves, <strong>F</strong> flips the board, <strong>N</strong> starts the next game, and <strong>Esc</strong> opens the menu.
-                    Prefer more room? <a href="https://alexander-aseme.github.io/chess-engine/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
+                    <span className="block">Prefer more room? <a href="https://alexander-aseme.github.io/chess-engine/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.</span>
                 </>}
             >
                 <iframe
