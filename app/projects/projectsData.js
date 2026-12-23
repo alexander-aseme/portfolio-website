@@ -5,6 +5,107 @@ import Image from 'next/image';
 export const projects = [
     {
         id: 0,
+        slug: 'lookdev',
+        title: 'Lookdev: Stylized Rendering Tool',
+        description: (
+            <div>
+                <p className={`${play.className} mb-4`}>
+                    Lookdev is a look-development tool for stylized, non-photorealistic rendering, written in C++20 and OpenGL.
+                    Load any glTF model, place it with gizmos, and render it as a comic-book print with halftone dots, a pencil sketch, a noir ink drawing, a hologram, and more.
+                    Every look is a preset of one layered shader, so new styles are data rather than code: they can be tweaked live, saved, undone, and compared side by side.
+                    It runs natively and in the browser through WebAssembly, so you can try it right on this page!
+                </p>
+            </div>
+        ),
+        details: (
+            <div className="text-lg text-gray-700">
+                {/* Main Text Section */}
+                <p className={`${play.className} mb-4`}>
+                    Instead of writing a separate shader for each look, every style is built from the same stack of layers: lighting snapped into hard color bands, an ink pattern (halftone dots, lines, crosshatching or ordered dithering) whose coverage follows the light, hard specular and rim highlights, fresnel glow, and a post pass for outlines and print effects.
+                    A style is just the parameters of those layers, which is how material systems in engines like Unreal and Unity work.
+                    That makes styles easy to author for an artist, and it gives the tool undo/redo, versioned JSON save files and side-by-side comparison almost for free.
+                </p>
+                <p className={`${play.className} mb-4`}>
+                    The scene is drawn into multisampled offscreen targets holding color, view-space normals and depth, which are resolved for a post-processing pass.
+                    Ink outlines come from a Roberts cross over linear depth and normals, using relative depth differences so lines keep the same weight at any distance, and they can be offset to imitate misregistered printing.
+                    The same pass adds red/blue color shift towards the edges, paper grain, scanlines and vignette.
+                </p>
+                <p className={`${play.className} mb-4`}>
+                    The hardest part of a halftone look is keeping the dots from swimming over a moving model.
+                    Patterns can live in screen space, in object space, or in an anchored space positioned at the model&apos;s projected center and scaled by its projected size, which keeps dots locked to the model while you pan and zoom without stretching them over curved surfaces.
+                    All patterns are antialiased with screen-space derivatives so they stay crisp at any scale.
+                </p>
+
+                <div className="mt-8">
+                    <Image src={assets.lookdev_styles} alt="The ten built-in looks rendered on the same model" className="w-full shadow-lg" />
+                    <p className={`${play.className} text-sm text-gray-500 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
+                </div>
+
+                {/* Key Features Section */}
+                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                    Key Features
+                </h3>
+                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
+                    <li>Ten built-in looks, every layer editable live in an ImGui panel</li>
+                    <li>Halftone dots, lines, crosshatching and Bayer dithering in screen, anchored or object space</li>
+                    <li>Depth and normal edge-detected outlines with misregistration offset</li>
+                    <li>Physically based (GGX) and Blinn-Phong reference shading for comparison</li>
+                    <li>glTF 2.0 / GLB loading with textures, plus drag-and-drop</li>
+                    <li>Move, rotate and scale gizmos with an orbit camera</li>
+                    <li>Split-screen comparison between any two looks</li>
+                    <li>Undo/redo and versioned JSON style files, covered by unit tests</li>
+                    <li>Turntable with stepped 12 fps rotation for a hand-animated feel</li>
+                    <li>Shader hot reload that keeps the last working shader on errors</li>
+                    <li>Cross-platform builds, tests and web deployment on GitHub Actions</li>
+                </ul>
+
+                {/* Technical Details Section */}
+                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                    Technical Details
+                </h3>
+                <ul className={`${play.className} text-lg mt-4 list-disc list-inside`}>
+                    <li><strong>Type:</strong> Rendering / Tools</li>
+                    <li><strong>Rendering API:</strong> OpenGL 3.3 / WebGL 2</li>
+                    <li><strong>Language:</strong> C++20 and GLSL</li>
+                    <li><strong>Libraries:</strong> GLFW, Dear ImGui, ImGuizmo, cgltf, glm, nlohmann/json</li>
+                    <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
+                    <li><strong>Special Skills:</strong> non-photorealistic rendering, post-processing, tools and UI design, cross-platform rendering</li>
+                    <li><strong>Source:</strong> <a href="https://github.com/alexander-aseme/lookdev" target="_blank" rel="noopener noreferrer" className="text-green-600 underline hover:text-green-800">github.com/alexander-aseme/lookdev</a></li>
+                </ul>
+
+                {/* Try It Section */}
+                <h3 className={`${play.className} text-xl font-bold mb-4 underline underline-offset-8 decoration-green-500 mt-10`}>
+                    Try It!
+                </h3>
+                <p className={`${play.className} mb-4`}>
+                    Drag to orbit, right-drag to pan and scroll to zoom. Click inside the viewer to use the keyboard: <strong>1–9</strong> and <strong>0</strong> switch looks, <strong>C</strong> toggles split-screen, <strong>Space</strong> spins the turntable, and <strong>Tab</strong> switches to the reference shading.
+                    You can also drop your own <strong>.glb</strong> model onto it.
+                </p>
+                <div className="flex mt-8">
+                    <iframe
+                        src="https://alexander-aseme.github.io/lookdev/"
+                        width="1200"
+                        height="750"
+                        className="w-full max-w-[1200px] h-auto aspect-[1200/750] shadow-lg"
+                        title="Lookdev"
+                        allow="fullscreen"
+                    ></iframe>
+                </div>
+                <p className={`${play.className} text-sm text-gray-500 mt-2`}>
+                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 underline hover:text-green-800">Open it in its own tab</a>.
+                </p>
+
+                <div className="mt-10">
+                    <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] shadow-lg" />
+                    <p className={`${play.className} text-sm text-gray-500 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
+                </div>
+            </div>
+        ),
+        previewImage: assets.lookdev_preview,
+        link: '/projects/lookdev',
+    },
+    {
+        id: 1,
         slug: 'chess-engine',
         title: 'Chess Engine',
         description: (
@@ -89,7 +190,7 @@ export const projects = [
         link: '/projects/chess-engine',
     },
     {
-        id: 1,
+        id: 2,
         slug: 'game-engine',
         title: 'Simplified Game Engine',
         description: (
@@ -156,7 +257,7 @@ export const projects = [
         link: '/projects/game-engine',
     },
     {
-        id: 2,
+        id: 3,
         slug: 'ray-tracing',
         title: 'Simple Ray Tracing',
         description: (
@@ -313,7 +414,7 @@ export const projects = [
         link: '/projects/ray-tracing',
     },
     {
-        id: 3,
+        id: 4,
         slug: 'rollercoaster-simulation',
         title: 'Rollercoaster Simulation',
         description: (
@@ -389,7 +490,7 @@ export const projects = [
         link: '/projects/rollercoaster-simulation',
     },
     {
-        id: 4,
+        id: 5,
         slug: 'heightfield-rendering',
         title: 'Rendering Heightfields',
         description: (
@@ -468,7 +569,7 @@ export const projects = [
         link: '/projects/heightfield-rendering',
     },
     {
-        id: 5,
+        id: 6,
         slug: 'portal-clone',
         title: 'Portal Clone',
         description: (
@@ -562,7 +663,7 @@ export const projects = [
         link: '/projects/portal-clone',
     },
     {
-        id: 6,
+        id: 7,
         slug: 'draw-the-way',
         title: 'Draw The Way',
         description: (
@@ -656,7 +757,7 @@ export const projects = [
         link: '/projects/draw-the-way',
     },
     {
-        id: 7,
+        id: 8,
         slug: 'egyptian-ratscrew',
         title: 'Egyptian Ratscrew',
         description: (
