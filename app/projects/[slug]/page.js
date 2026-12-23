@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import NavBar from "../../components/NavBar";
 import { projects } from "../projectsData";
-import { shareTech } from "@/app/layout";
+import { shareTech } from "@/app/fonts";
 
 export default function ProjectPage({ params }) {
   const router = useRouter();
@@ -24,7 +24,7 @@ export default function ProjectPage({ params }) {
         <div className="flex items-center gap-4 mb-8">
           <button
             onClick={() => router.back()}
-            className="text-green-500 text-2xl hover:text-green-700"
+            className="text-green-500 text-2xl hover:text-green-700 dark:hover:text-green-400"
             aria-label="Back"
             type="button"
           >
@@ -34,8 +34,8 @@ export default function ProjectPage({ params }) {
             {project.title}
           </h1>
         </div>
-        <div className="text-lg text-gray-700 mb-4">{project.description}</div>
-        <div className="border-b-2 border-gray-300 mb-8"></div>
+        <div className="text-lg text-gray-700 dark:text-gray-300 mb-4">{project.description}</div>
+        <div className="border-b-2 border-gray-300 dark:border-gray-700 mb-8"></div>
         <div>
           {project.details}
         </div>

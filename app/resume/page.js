@@ -2,7 +2,14 @@ import React from 'react';
 import NavBar from '../components/NavBar';
 import Image from 'next/image';
 
-import { shareTech, play, roboto } from '@/app/layout';
+import { shareTech, play, roboto } from '@/app/fonts';
+import { pageMetadata } from '@/app/siteMetadata';
+
+export const metadata = pageMetadata({
+  title: 'Resume',
+  description: 'Resume of Alexander Aseme: game development, graphics programming and software engineering.',
+  path: '/resume',
+});
 
 export default function Resume() {
   return (

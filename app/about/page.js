@@ -3,7 +3,14 @@ import NavBar from '../components/NavBar';
 import Image from 'next/image';
 
 import { assets } from '@/assets/assets';
-import { play, shareTech } from '@/app/layout';
+import { play, shareTech } from '@/app/fonts';
+import { pageMetadata } from '@/app/siteMetadata';
+
+export const metadata = pageMetadata({
+  title: 'About',
+  description: 'About Alexander Aseme: background, skills and interests.',
+  path: '/about',
+});
 
 export default function About() {
   return (

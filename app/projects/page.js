@@ -4,7 +4,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import { projects } from './projectsData';
-import { shareTech, play, roboto } from '@/app/layout';
+import { shareTech, play, roboto } from '@/app/fonts';
+import { pageMetadata } from '@/app/siteMetadata';
+
+export const metadata = pageMetadata({
+  title: 'Projects',
+  description: 'Games, engines and graphics projects by Alexander Aseme.',
+  path: '/projects',
+});
 
 export default function Projects() {
   return (
@@ -36,11 +43,11 @@ export default function Projects() {
               {/* Text Section */}
               <div className="w-full md:w-1/2">
                 <Link href={project.link}>
-                  <h2 className={`${play.className} text-3xl font-bold text-green-500 mb-4 hover:text-green-700 cursor-pointer`}>
+                  <h2 className={`${play.className} text-3xl font-bold text-green-500 mb-4 hover:text-green-700 dark:hover:text-green-400 cursor-pointer`}>
                     {project.title}
                   </h2>
                 </Link>
-                <div className={`${play.className} text-sm text-gray-700`}>{project.description}</div>
+                <div className={`${play.className} text-sm text-gray-700 dark:text-gray-300`}>{project.description}</div>
               </div>
             </div>
             ))}

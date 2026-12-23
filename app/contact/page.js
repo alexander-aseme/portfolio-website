@@ -3,7 +3,7 @@
 import NavBar from '../components/NavBar';
 
 import React, { useState } from 'react';
-import { shareTech, play } from '@/app/layout';
+import { shareTech, play } from '@/app/fonts';
 
 export default function Contact() {
 
@@ -49,7 +49,7 @@ export default function Contact() {
       >
         {/* Name Field */}
         <div>
-          <label htmlFor="name" className={`${play.className} block text-lg font-medium text-gray-700 mb-2`}>
+          <label htmlFor="name" className={`${play.className} block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2`}>
             Name
           </label>
           <input
@@ -57,14 +57,14 @@ export default function Contact() {
             id="name"
             name="name"
             placeholder="Your Name"
-            className="w-full text-lg p-3 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full text-lg p-3 bg-gray-100 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
             required
           />
         </div>
 
         {/* Email Field */}
         <div>
-          <label htmlFor="email" className={`${play.className} block text-lg font-medium text-gray-700 mb-2`}>
+          <label htmlFor="email" className={`${play.className} block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2`}>
             Email
           </label>
           <input
@@ -72,14 +72,14 @@ export default function Contact() {
             id="email"
             name="email"
             placeholder="Your Email"
-            className="w-full text-lg p-3 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full text-lg p-3 bg-gray-100 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
             required
           />
         </div>
 
         {/* Message Field */}
         <div>
-          <label htmlFor="message" className={`${play.className} block text-lg font-medium text-gray-700 mb-2`}>
+          <label htmlFor="message" className={`${play.className} block text-lg font-medium text-gray-700 dark:text-gray-300 mb-2`}>
             Message
           </label>
           <textarea
@@ -87,7 +87,7 @@ export default function Contact() {
             name="message"
             rows="5"
             placeholder="Your Message"
-            className="w-full text-lg p-3 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="w-full text-lg p-3 bg-gray-100 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
             required
           ></textarea>
         </div>

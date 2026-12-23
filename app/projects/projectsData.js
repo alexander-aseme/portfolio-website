@@ -1,5 +1,5 @@
 import { assets } from '@/assets/assets';
-import { play } from '@/app/layout';
+import { play } from '@/app/fonts';
 import Image from 'next/image';
 
 export const projects = [
@@ -7,6 +7,7 @@ export const projects = [
         id: 0,
         slug: 'lookdev',
         title: 'Lookdev: Stylized Rendering Tool',
+        summary: 'A look-development tool for stylized, non-photorealistic rendering in C++20 and OpenGL. Try it in the browser.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -18,7 +19,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     Instead of writing a separate shader for each look, every style is built from the same stack of layers: lighting snapped into hard color bands, an ink pattern (halftone dots, lines, crosshatching or ordered dithering) whose coverage follows the light, hard specular and rim highlights, fresnel glow, and a post pass for outlines and print effects.
@@ -38,7 +39,7 @@ export const projects = [
 
                 <div className="mt-8">
                     <Image src={assets.lookdev_styles} alt="The ten built-in looks rendered on the same model" className="w-full shadow-lg" />
-                    <p className={`${play.className} text-sm text-gray-500 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
+                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>The ten built-in looks, all presets of the same shader.</p>
                 </div>
 
                 {/* Key Features Section */}
@@ -70,7 +71,7 @@ export const projects = [
                     <li><strong>Libraries:</strong> GLFW, Dear ImGui, ImGuizmo, cgltf, glm, nlohmann/json</li>
                     <li><strong>Build:</strong> CMake, Emscripten (WebAssembly)</li>
                     <li><strong>Special Skills:</strong> non-photorealistic rendering, post-processing, tools and UI design, cross-platform rendering</li>
-                    <li><strong>Source:</strong> <a href="https://github.com/alexander-aseme/lookdev" target="_blank" rel="noopener noreferrer" className="text-green-600 underline hover:text-green-800">github.com/alexander-aseme/lookdev</a></li>
+                    <li><strong>Source:</strong> <a href="https://github.com/alexander-aseme/lookdev" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">github.com/alexander-aseme/lookdev</a></li>
                 </ul>
 
                 {/* Try It Section */}
@@ -91,13 +92,13 @@ export const projects = [
                         allow="fullscreen"
                     ></iframe>
                 </div>
-                <p className={`${play.className} text-sm text-gray-500 mt-2`}>
-                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 underline hover:text-green-800">Open it in its own tab</a>.
+                <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>
+                    Prefer more room? <a href="https://alexander-aseme.github.io/lookdev/" target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-500 underline hover:text-green-800 dark:hover:text-green-400">Open it in its own tab</a>.
                 </p>
 
                 <div className="mt-10">
                     <Image src={assets.lookdev_compare} alt="Split-screen comparison of two looks" className="w-full max-w-[900px] shadow-lg" />
-                    <p className={`${play.className} text-sm text-gray-500 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
+                    <p className={`${play.className} text-sm text-gray-500 dark:text-gray-400 mt-2`}>Split-screen comparison: Graphite against Noir.</p>
                 </div>
             </div>
         ),
@@ -108,6 +109,7 @@ export const projects = [
         id: 1,
         slug: 'chess-engine',
         title: 'Chess Engine',
+        summary: 'A chess game and engine written from scratch in C++20 with a custom OpenGL renderer. Play it in the browser.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -119,7 +121,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     The project is split into two parts: a pure C++ engine library with no graphics dependencies, and a GUI layer on top of it.
@@ -193,6 +195,7 @@ export const projects = [
         id: 2,
         slug: 'game-engine',
         title: 'Simplified Game Engine',
+        summary: 'A simple 3D game engine built in C++ with Direct3D 11.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -204,7 +207,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     The engine was developed through eleven cumulative lab assignments as part of a college course. 
@@ -260,6 +263,7 @@ export const projects = [
         id: 3,
         slug: 'ray-tracing',
         title: 'Simple Ray Tracing',
+        summary: 'A CPU ray tracer with Phong shading and shadows.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -272,7 +276,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     The ray tracer was built in C++, using a custom pipeline to simulate realistic lighting. 
@@ -417,6 +421,7 @@ export const projects = [
         id: 4,
         slug: 'rollercoaster-simulation',
         title: 'Rollercoaster Simulation',
+        summary: 'A first-person 3D roller coaster built with Catmull-Rom splines and OpenGL.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -428,7 +433,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     A Catmull-Rom spline defined the track&apos;s geometry, while the ride camera moved along it with correct orientation using tangent, normal, and binormal vectors. 
@@ -493,6 +498,7 @@ export const projects = [
         id: 5,
         slug: 'heightfield-rendering',
         title: 'Rendering Heightfields',
+        summary: 'An interactive OpenGL renderer that turns grayscale images into 3D terrain.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -508,7 +514,7 @@ export const projects = [
             </div>
         ),
         details: (
-            <div className="text-lg text-gray-700">
+            <div className="text-lg text-gray-700 dark:text-gray-300">
                 {/* Main Text Section */}
                 <p className={`${play.className} mb-4`}>
                     To visualize heightmaps, I first parsed grayscale JPEGs into terrain meshes using varying primitive types. Each rendering mode—points, wireframes, triangles—was assigned to a keypress and implemented with distinct VAOs and VBOs to adhere to core profile restrictions. I created additional VBOs to pass in neighbor vertex positions as attributes for use in the smoothing shader mode.
@@ -572,6 +578,7 @@ export const projects = [
         id: 6,
         slug: 'portal-clone',
         title: 'Portal Clone',
+        summary: 'A C++ and OpenGL recreation of core Portal mechanics, including recursive portal rendering.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -598,7 +605,7 @@ export const projects = [
                     />
                 </div>
                 {/* Text Section */}
-                <div className="text-lg text-gray-700">
+                <div className="text-lg text-gray-700 dark:text-gray-300">
                     <p className={`${play.className} mb-4`}>
                     The game featured first-person navigation with gravity, platforming, and 3D collision handling. 
                     Players could place blue and orange portals on valid surfaces using raycasting and segment casts, enabling teleportation of both the player and interactable objects. 
@@ -666,6 +673,7 @@ export const projects = [
         id: 7,
         slug: 'draw-the-way',
         title: 'Draw The Way',
+        summary: 'A 2D Unity puzzle-platformer where you draw platforms, mirrors and portals to reach the goal.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -692,7 +700,7 @@ export const projects = [
                     ></video>
                 </div>
                 {/* Text Section */}
-                <div className="text-lg text-gray-700">
+                <div className="text-lg text-gray-700 dark:text-gray-300">
                     <p className={`${play.className} mb-4`}>
                         This was a two-person project developed in Unity across four sprints. 
                         It was my first time working with Unity and learning C#, and I was responsible for building the core gameplay systems, including the drawing mechanic, object instantiation, and game logic. 
@@ -760,6 +768,7 @@ export const projects = [
         id: 8,
         slug: 'egyptian-ratscrew',
         title: 'Egyptian Ratscrew',
+        summary: 'A fast-paced online multiplayer card game built in Java with libGDX.',
         description: (
             <div>
                 <p className={`${play.className} mb-4`}>
@@ -783,7 +792,7 @@ export const projects = [
                     />
                 </div>
                 {/* Text Section */}
-                <div className="text-lg text-gray-700">
+                <div className="text-lg text-gray-700 dark:text-gray-300">
                     <p className={`${play.className} mb-4`}>
                         Egyptian Ratscrew is a fast-paced online multiplayer card game developed using Java and libGDX that replicates the chaotic, reflex-based rules of the real-world game, including simultaneous slaps and face card battles. Players join networked lobbies and compete to be the last with cards remaining, slapping in real time when valid patterns appear.
                     </p>

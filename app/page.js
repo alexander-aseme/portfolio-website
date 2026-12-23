@@ -4,7 +4,7 @@ import NavBar from "./components/NavBar";
 import Image from 'next/image'
 
 import { assets } from '@/assets/assets'
-import { shareTech, play, roboto } from '@/app/layout'
+import { shareTech, play, roboto } from '@/app/fonts'
 
 export default function Home() {
   return (
